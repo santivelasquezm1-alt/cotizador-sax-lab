@@ -427,11 +427,19 @@ function pdfCot(d,fechaDoc){
     footer:pie(),
     info:{title:'Cotización '+(d['c-nom']||''),author:cfg.marca},
     content:[
-      ...banda('COTIZACIÓN',`N.º ${d.id}\\n${fechaDoc||new Date().toLocaleDateString('es-CO')}\\nVigencia: ${d.validez||'—'}`),
+      ...banda('COTIZACIÓN',`N.º ${d.id}\\n${fechaDoc||new Date().toLocaleDateString('es-CO')}`),
       {columns:[
         tarjeta('DATOS DEL CLIENTE',[['Nombre',d['c-nom']],['WhatsApp',d['c-tel']],['Correo',d['c-email']],['Ciudad',d['c-ciudad']]]),
         tarjeta('DETALLES DEL EVENTO',[['Tipo',d['e-tipo']],['Fecha',fechaLarga(d['e-fecha'])+(d['e-hora']?' · '+d['e-hora']:'')],['Lugar',d['e-lugar']],['Duración',d['e-dur']]])
-      ],columnGap:12,margin:[0,0,0,18]},
+      ],columnGap:12,margin:[0,0,0,9]},
+      {table:{widths:['*'],body:[[{fillColor:SOFT, text:[
+        {text:'VIGENCIA  ',fontSize:7,bold:true,color:GOLD2,characterSpacing:1.05},
+        {text:d.validez||'Por definir',fontSize:8.5,bold:true,color:INK},
+        {text:'   ·   Plazo para confirmar esta propuesta',fontSize:7.5,color:MUT}
+      ],margin:[10,7,10,7]}]]},
+       layout:{hLineWidth:()=>0,vLineWidth:i=>i===0?2:0,vLineColor:()=>GOLD,
+         paddingLeft:()=>0,paddingRight:()=>0,paddingTop:()=>0,paddingBottom:()=>0},
+       margin:[0,0,0,16]},
       {text:'DETALLE DE LA PROPUESTA',fontSize:7.5,bold:true,color:GOLD2,characterSpacing:1.2,margin:[0,0,0,7]},
       {table:{headerRows:1,widths:['*',38,82,82],body},
        layout:{
@@ -441,13 +449,10 @@ function pdfCot(d,fechaDoc){
          paddingLeft:()=>8,paddingRight:()=>8,paddingTop:()=>2,paddingBottom:()=>2
        }},
       {unbreakable:true,margin:[12,0,0,18],columns:[
-        {width:'*',stack:[
-          {text:'PROPUESTA PERSONALIZADA',fontSize:7.5,bold:true,color:GOLD2,characterSpacing:1.1,margin:[0,0,0,5]},
-          {text:'Una experiencia musical preparada para acompañar este momento especial.',fontSize:8.5,color:MUT,lineHeight:1.35}
-        ]},
+        {width:'*',text:''},
         {width:220,table:{widths:['*','auto'],body:tot},
          layout:{hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>7,paddingRight:()=>7,paddingTop:()=>0,paddingBottom:()=>0}}
-      ]},
+      ],columnGap:12},
       {unbreakable:true,stack:[
         {text:'NOTAS Y REQUERIMIENTOS',fontSize:7.5,bold:true,color:GOLD2,characterSpacing:1.2,margin:[0,0,0,5]},
         {text:d.notas||'Sin notas adicionales.',fontSize:8.5,color:'#4a463e',lineHeight:1.35,margin:[0,0,0,12]},
